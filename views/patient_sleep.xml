@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_patient_sleep_tree" model="ir.ui.view">
+        <field name="name">patient.sleep.tree</field>
+        <field name="model">patient.sleep</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="patient_id"/>
+                <field name="doctor_pre"/>
+                <field name="disease_one"/>
+                <field name="date_of_sleep"/>
+                <field name="date_of_out"/>
+                <field name="operation_id"/>
+            </tree>
+        </field>
+    </record>
+    <record id="hospital_patient_sleep_form" model="ir.ui.view">
+        <field name="name">patient.sleep.form</field>
+        <field name="model">patient.sleep</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="patient_id"/>
+                            <field name="doctor_pre"/>
+                            <field name="disease_one"/>
+                        </group>
+                        <group>
+                            <field name="date_of_sleep"/>
+                            <field name="date_of_out"/>
+                            <field name="operation_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string=" المعلومات العامة ">
+                            <group>
+                                <group>
+                                    <field name="name_one"/>
+                                    <field name="name_one"/>
+                                    <field name="no_cash"/>
+                                    <field name="doctor_del"/>
+                                    <field name="no_pay"/>
+
+                                </group>
+
+                                <group>
+                                    <field name="room"/>
+                                    <field name="num_bed"/>
+                                    <field name="kind_of_sleep"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string=" قائمةالتنويم ">
+                            <group>
+                                <field name="sleeep"/>
+                            </group>
+                        </page>
+
+                        <page string=" حالة قانونية ">
+                            <group>
+                                <field name="police"/>
+                                <field name="police_report"/>
+                            </group>
+                        </page>
+
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_patient_sleep" model="ir.actions.act_window">
+        <field name="name">Patient Sleep</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">patient.sleep</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your frist patient
+            </p>
+        </field>
+    </record>
+    <menuitem
+            id="menu_patient_sleep"
+            name="Patient Sleep"
+            action="action_patient_sleep"
+            parent="menu_configuration"
+            sequence="20"/>
+
+</odoo>

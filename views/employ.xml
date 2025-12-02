@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hospital_depart_tree" model="ir.ui.view">
+        <field name="name">hospital.depart.tree</field>
+        <field name="model">hospital.depart</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="doctor_name"/>
+                <field name="education"/>
+                <field name="phone"/>
+                <field name="phone1"/>
+                <field name="email"/>
+                <field name="location"/>
+                <field name="department"/>
+                <field name="department1"/>
+                <field name="department2"/>
+            </tree>
+        </field>
+    </record>
+    <record id="hospital_depart_form" model="ir.ui.view">
+        <field name="name">hospital.depart.form</field>
+        <field name="model">hospital.depart</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <group>
+                        <group>
+                            <field name="doctor_name"/>
+                            <field name="education"/>
+                            <field name="phone"/>
+                            <field name="phone1"/>
+                            <field name="email"/>
+                        </group>
+                        <group>
+                            <field name="location"/>
+                            <field name="department"/>
+                            <field name="department1"/>
+                            <field name="department2"/>
+
+                        </group>
+
+                    </group>
+                    <notebook>
+                        <page string="معلومات العمل">
+                            <group>
+                                <group string="المكان ">
+                                    <field name="address"/>
+                                </group>
+                            </group>
+                            <group string='المسؤلين'>
+                                <field name="boss"/>
+                            </group>
+                            <group string='جدولة'>
+                                <field name="work_hour"/>
+                            </group>
+                        </page>
+                        <page string="معلومات خاصة">
+                            <group>
+                                <group>
+                                    <field name="emp_id"/>
+                                    <field name="emp_pass"/>
+                                    <field name="emp_bank"/>
+
+                                </group>
+                                <group>
+                                    <field name="gender"/>
+                                    <field name="date_of_birth"/>
+                                    <field name="city_of_birth"/>
+                                    <field name="cont_of_birth"/>
+
+                                </group>
+                            </group>
+                            <group string="الحالة الاجتماعية">
+                                <group>
+                                    <field name="single"/>
+
+                                </group>
+                                <group>
+                                    <field name="child"/>
+
+                                </group>
+
+                            </group>
+                            <group>
+                            <group string="حالة طواري">
+                            <group>
+                                <field name="person"/>
+                                <field name="call"/>
+                            </group>
+                            </group>
+
+                            <group string="تصريح عمل">
+                                <group>
+                                    <field name="nub"/>
+                                    <field name="nub2"/>
+                                </group>
+                            </group>
+                            </group>
+
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hospital_depart" model="ir.actions.act_window">
+        <field name="name">hospital depart</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hospital.depart</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your frist patient
+            </p>
+        </field>
+    </record>
+    <menuitem
+            id="menu_hospital_depart"
+            name="hospital depart"
+            action="action_hospital_depart"
+            parent="menu_configuration"
+            sequence="20"/>
+
+</odoo>

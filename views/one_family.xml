@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_one_family_tree" model="ir.ui.view">
+        <field name="name">one.family.tree</field>
+        <field name="model">one.family</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="one_family"/>
+                <field name="relation"/>
+
+            </tree>
+        </field>
+    </record>
+    <record id="hospital_one_family_form" model="ir.ui.view">
+        <field name="name">one.family.form</field>
+        <field name="model">one.family</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="one_family"/>
+                            <field name="relation"/>
+
+                        </group>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+</odoo>

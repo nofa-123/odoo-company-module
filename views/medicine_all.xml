@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_all_medicine_tree" model="ir.ui.view">
+        <field name="name">all.medicine.tree</field>
+        <field name="model">all.medicine</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="personal_id"/>
+                <field name="doctor_pre"/>
+                <field name="disease"/>
+                <field name="age_of_diagnoses"/>
+                <field name="operation_id"/>
+                <field name="date_of_diagnoses"/>
+                <field name="doctor_delivery"/>
+
+
+            </tree>
+        </field>
+    </record>
+    <record id="all_medicine_form" model="ir.ui.view">
+        <field name="name">all.medicine.form</field>
+        <field name="model">all.medicine</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+
+                            <field name="personal_id"/>
+                            <field name="doctor_pre"/>
+                            <field name="disease"/>
+                            <field name="age_of_diagnoses"/>
+                        </group>
+                        <group>
+
+                            <field name="operation_id"/>
+                            <field name="date_of_diagnoses"/>
+                            <field name="doctor_delivery"/>
+
+                        </group>
+
+                    </group>
+                    <notebook>
+                        <page string="التفاصيل العامة ">
+                            <group>
+                                <field name="medicine_id"/>
+                            </group>
+                            <group>
+                                <field name="note"/>
+                            </group>
+                        </page>
+                        <page string="معلومات عامة ">
+                            <group>
+                                <group>
+                                    <field name="patient_state"/>
+                                    <field name="degree_state"/>
+                                    <field name="date_of_well"/>
+                                    <field name="disease_infection"/>
+                                </group>
+                                <group>
+                                    <field name="disease_allergies"/>
+                                    <field name="lactation"/>
+                                    <field name="bearing"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_all_medicine" model="ir.actions.act_window">
+        <field name="name">ALL Medicine</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">all.medicine</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your frist patient
+            </p>
+        </field>
+    </record>
+    <menuitem
+            id="menu_all_medicine"
+            name="All Medicine"
+            action="action_all_medicine"
+            parent="menu_configuration"
+            sequence="20"/>
+
+</odoo>

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hospital_view_tree" model="ir.ui.view">
+        <field name="name">hospital.patient.tree</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <tree export_xlsx="0">
+                <field name="name"/>
+                <field name="ref"/>
+                <field name="doctor_id"/>
+                <field name="operation_id"/>
+                <field name="age" avg="Average Age"/>
+                <field name="appointment_count" sum="Total Appointment"/>
+                <field name="gender"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_hospital_view_form" model="ir.ui.view">
+        <field name="name">hospital.patient.form</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_view_appointments" icon="fa-star">
+                            <field string="Appointment" name="appointment_count" widget="statinfo"/>
+                        </button>
+                    </div>
+
+                    <div class="alert alert-info text-center o_form_header" role="alert"
+                         invisible="is_birthday == False">
+                        <div>
+                            <strong>Today is Barth Day</strong>
+                        </div>
+                        <div>Wish
+                            <field name="name" readonly="1"/>
+                        </div>
+                    </div>
+
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h5>
+                            <field name="ref" readonly="1"/>
+                        </h5>
+                        <h1>
+                            <label for="name" class="oe_edit_only"/>
+                            <field name="name"/>
+                        </h1>
+
+                    </div>
+                    <group>
+
+                        <group>
+
+                            <field name="date_of_birth"/>
+                            <field name="age"/>
+                            <field name="is_birthday" invisible="1"/>
+                            <field name="doctor_id"/>
+
+                            <!-- <field name="appointment_id"/>-->
+
+                        </group>
+
+                        <group>
+
+                            <field name="gender" invisible="context.get('hide_gender')" widget="radio"/>
+                            <!--<field name="tag_ids" widget="many2many_checkboxes" options="{'color_field' : 'color'}"/>-->
+                            <field name="active" invisible="1"/>
+                            <field name="operation_id"/>
+
+
+                        </group>
+
+                    </group>
+                    <notebook>
+                        <page string="المعلومات الاساسيية">
+                            <group>
+                                <group>
+                                    <field name="address_two" string="العنوان" placeholder="المدينة"/>
+                                    <field name="address" string="العنوان" placeholder="الشارع"/>
+                                    <field name="marital_state"/>
+                                    <field name="marital_state"
+                                          />
+                                    <field name="partner_name"
+                                           readonly="marital_state != 'married'"
+                                           required="marital_state == 'married'"/>
+                                    <field name="parent_name"
+                                           readonly="marital_state != 'single'"
+                                           required="marital_state =='single'"/>
+
+                                </group>
+                                <group>
+                                    <field name="phone" string="رقم الهاتف" widget="phone"/>
+                                    <field name="email" string="رقم هاتف أخر " widget="phone"/>
+                                    <field name="website" string="الريد الاكتروني" widget="email"/>
+                                    <field name="occupation"/>
+
+
+                                </group>
+
+                            </group>
+
+                        </page>
+                        <page string="بيانات أخري">
+                            <group>
+
+                                <group>
+                                    <field name="plod_state"/>
+                                </group>
+                                <group>
+                                    <field name="doctor_one"/>
+                                </group>
+                                <group>
+                                    <field name="personal_die"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="التقييم السريري">
+                            <group>
+                                <group>
+                                    <field name="weight"/>
+                                    <field name="height"/>
+                                    <field name="heat"/>
+                                    <field name="hart"/>
+                                    <field name="body_mass"/>
+                                </group>
+                                <group>
+                                    <field name="rr"/>
+                                    <field name="pressure"/>
+                                    <field name="o2"/>
+                                    <field name="bmi_stat"/>
+
+
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="الامراض">
+                            <group>
+                                <field name="medical_history"/>
+                                <field name="record_disease"/>
+                                <field name="record_disease_family"/>
+                            </group>
+
+
+                        </page>
+                        <page string="العمليات الجراحية">
+                            <group>
+                                <field name="past_surgery"/>
+
+                            </group>
+                        </page>
+                        <page string="العائلة">
+                            <group>
+                                <field name="on_family"/>
+
+                            </group>
+                        </page>
+                    </notebook>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="message_ids"/>
+                </div>
+
+            </form>
+        </field>
+    </record>
+    <record id="view_hospital_view_search" model="ir.ui.view">
+        <field name="name">hospital.patient.search</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="  Name"
+                       filter_domain="['|', ('name', 'ilike', self),('ref', 'ilike', self)]"/>
+                <field name="ref"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <filter name="filter_male" string="Mail" domain="[('gender','=','male')]"/>
+                <separator/>
+                <filter name="filter_female" string="Femail" domain="[('gender','=','female')]"/>
+                <!--<filter name="filter_kids" string="Kids" domain="[('age','&lt;=',5)]"/>-->
+                <filter name="filter_archtive" string="Archtive" domain="[('active','=',False)]"/>
+
+                <group expand="0" string="Group By">
+                    <filter string="Gender" name="group_by_gender" context="{'group_by':'gender'}"/>
+
+                </group>
+                <searchpanel>
+                    <field name="gender" icon="fa-users" select="multi" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+    <record id="action_hospital_petient" model="ir.actions.act_window">
+        <field name="name">patients</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hospital.patient</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_filter_male':1,'search_default_group_by_gender':1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your frist patient
+            </p>
+        </field>
+    </record>
+    <menuitem
+            id="menu_patient"
+            name="patients"
+            action="action_hospital_petient"
+            parent="menu_patient_mater"
+            sequence="0"/>
+
+</odoo>

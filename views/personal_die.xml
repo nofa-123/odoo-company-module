@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hospital_personal_die_tree" model="ir.ui.view">
+        <field name="name">personal.die.tree</field>
+        <field name="model">personal.die</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="reason"/>
+            </tree>
+        </field>
+    </record>
+    <record id="personal_die_form" model="ir.ui.view">
+        <field name="name">personal.die.form</field>
+        <field name="model">personal.die</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="personal_name"/>
+                            <field name="reason"/>
+                            <field name="date_of_die"/>
+
+                        </group>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_personal_die" model="ir.actions.act_window">
+        <field name="name">Personal Die</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">personal.die</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your frist patient
+            </p>
+        </field>
+    </record>
+    <menuitem
+            id="menu_personal_die"
+            name="personal die"
+            action="action_personal_die"
+            parent="menu_configuration"
+            sequence="10"/>
+</odoo>

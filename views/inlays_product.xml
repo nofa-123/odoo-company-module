@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_inlays_tree" model="ir.ui.view">
+        <field name="name">product.inlays.tree</field>
+        <field name="model">product.inlays</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="medicine_name"/>
+            </tree>
+        </field>
+    </record>
+    <record id="product_inlays_form" model="ir.ui.view">
+        <field name="name">product.inlays.form</field>
+        <field name="model">product.inlays</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <group>
+                        <group>
+
+                            <field name="medicine_name"/>
+                            <field name="puy"/>
+                            <field name="sale"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="تفاصيل التطعيم ">
+                            <group>
+                                <group>
+                                    <field name="way"/>
+                                    <field name="effect"/>
+                                    <field name="feedback_med"/>
+                                </group>
+                                <group>
+                                    <field name="effect_med"/>
+                                    <field name="dose"/>
+                                    <field name="company"/>
+                                </group>
+                            </group>
+
+                            <group string="الحمل">
+                                <field name="bearing"/>
+                                <field name="lactation"/>
+                                <field name="bearing_lactation"/>
+                            </group>
+                            <group>
+                                <field name="note"/>
+                                <field name="note_2"/>
+
+
+                            </group>
+
+                        </page>
+                        <page string="المعلومات العامة  ">
+                            <group>
+                                <group>
+                                    <field name="kind_of_product"/>
+                                    <field name="kind_of_product_hos"/>
+                                    <field name="product_cat"/>
+                                    <field name="code"/>
+
+                                </group>
+                                <group>
+                                    <field name="inside_ref"/>
+                                    <field name="price"/>
+                                    <field name="tax"/>
+                                    <field name="cost"/>
+                                </group>
+                            </group>
+
+
+                            <group>
+                                <field name="note_3"/>
+                            </group>
+
+                        </page>
+                        <page string="الصانع  ">
+                            <group>
+                                <group>
+                                    <field name="factory"/>
+                                    <field name="factory_name"/>
+                                </group>
+                                <group>
+                                    <field name="factory_code"/>
+                                    <field name="factory_url" widget="email"/>
+                                </group>
+                            </group>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_product_inlays" model="ir.actions.act_window">
+        <field name="name">Product inlays</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.inlays</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your frist product medicine
+            </p>
+        </field>
+    </record>
+    <menuitem
+            id="menu_product_inlays"
+            name="Product inlays"
+            action="action_product_inlays"
+            parent="menu_configuration"
+            sequence="20"/>
+
+</odoo>

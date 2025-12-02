@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data  noupdate="1">
+         <record id="patient_tag_app" model="prepare.sleep" forcecreate="0" >
+        <field name="name">إستمارة القبول مملوة وموقعةمن الاقارب</field>
+    </record>
+    <record id="patient_tag_prepare_file" model="prepare.sleep" forcecreate="0">
+         <field name="name"> تجهيز ملف المريض</field>
+    </record>
+    <record id="patient_tag_share_data" model="prepare.sleep" forcecreate="0">
+         <field name="name">مشاركة معلومات غامة وتسهيلات</field>
+
+    </record>
+    <record id="patient_tag_record_id" model="prepare.sleep" forcecreate="0">
+         <field name="name">بطاقة التسجيل والرسوم</field>
+
+    </record>
+          <record id="patient_tag_pay" model="prepare.sleep" forcecreate="0">
+         <field name="name">وجود مطالبات مالية</field>
+
+    </record>
+
+    </data>
+
+</odoo>

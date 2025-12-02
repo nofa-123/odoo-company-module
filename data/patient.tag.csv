@@ -1,0 +1,4 @@
+id,name,active
+patient_tag_ceo,CEo,True
+patient_tag_vpip,VpIP,False
+patient_tag_mrs,XXX,True

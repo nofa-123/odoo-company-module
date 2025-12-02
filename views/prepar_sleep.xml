@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_prepare_sleep_tree" model="ir.ui.view">
+        <field name="name">prepare.sleep.tree</field>
+        <field name="model">prepare.sleep</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" string="Name"/>
+                 <field name="active"/>
+                 <field name="note"/>
+
+            </tree>
+        </field>
+    </record>
+    <record id="prepare_sleep_form" model="ir.ui.view">
+        <field name="name">prepare.sleep.form</field>
+        <field name="model">prepare.sleep</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="note" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_prepare_sleep" model="ir.actions.act_window">
+        <field name="name">prepare sleep</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">prepare.sleep</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your frist patient
+            </p>
+        </field>
+    </record>
+    <menuitem
+            id="menu_prepare_sleep"
+            name="prepare sleep"
+            action="action_prepare_sleep"
+            parent="menu_configuration"
+            sequence="10"/>
+
+</odoo>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem
+            id="menu_hospital_root"
+            name="Hospital"
+            web_icon="hygiene,static/description/icon.png"
+
+            sequence="0"/>
+    <menuitem
+            id="menu_patient_mater"
+            name="patient details"
+            parent="menu_hospital_root"
+            sequence="0"/>
+    <menuitem
+            id="menu_appointment_mater"
+            name="Appointments"
+            parent="menu_hospital_root"
+            sequence="20"/>
+    <menuitem
+            id="menu_configuration"
+            name="Configuration"
+            parent="menu_hospital_root"
+            sequence="10"/>
+
+    <menuitem
+            id="menu_cancel_appointment"
+            name="Cancellation"
+            parent="menu_appointment_mater"
+            action="action_cancel_appointment"
+            sequence="20"/>
+
+     <menuitem
+            id="menu_playground"
+            name="playground"
+            parent="menu_hospital_root"
+            sequence="30"/>
+
+
+</odoo>

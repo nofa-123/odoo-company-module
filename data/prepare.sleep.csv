@@ -1,0 +1,6 @@
+id,name,active
+patient_tag_app,إستمارة القبول مملوة وموقعةمن الاقارب,True
+patient_tag_prepare_file,تجهيز ملف المريض,True
+patient_tag_share_data,مشاركة معلومات غامة وتسهيلات,True
+patient_tag_record_id,بطاقة التسجيل والرسوم,True
+patient_tag_pay,وجود مطالبات مالية,True

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hospital_doctor_one_tree" model="ir.ui.view">
+        <field name="name">hospital.doctor.one.tree</field>
+        <field name="model">hospital.doctor.one</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle" />
+                <field name="doctor_name"/>
+            </tree>
+        </field>
+    </record>
+    <record id="hospital_doctor_one_form" model="ir.ui.view">
+        <field name="name">hospital.doctor.one.form</field>
+        <field name="model">hospital.doctor.one</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="doctor_name"/>
+                            <field name="hospital_name"/>
+
+                        </group>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hospital_doctor_one" model="ir.actions.act_window">
+        <field name="name">Hospital doctor</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hospital.doctor.one</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your frist patient
+            </p>
+        </field>
+    </record>
+    <menuitem
+            id="menu_hospital_doctor_one"
+            name="Hospital Doctor"
+            action="action_hospital_doctor_one"
+            parent="menu_configuration"
+            sequence="20"/>
+
+</odoo>

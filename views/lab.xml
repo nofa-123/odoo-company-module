@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hp_lab_tree" model="ir.ui.view">
+        <field name="name">hp.lab.tree</field>
+        <field name="model">hp.lab</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="personal_id"/>
+                <field name="date_of_die"/>
+                <field name="doctor_pre"/>
+                <field name="type_test"/>
+                <field name="ather_lab"/>
+                <field name="test"/>
+                <field name="test_time"/>
+                <field name="test_price"/>
+
+
+            </tree>
+        </field>
+    </record>
+    <record id="hp_lab_form" model="ir.ui.view">
+        <field name="name">hp.lab.form</field>
+        <field name="model">hp.lab</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+
+                            <field name="personal_id"/>
+                            <field name="date_of_die"/>
+                            <field name="doctor_pre"/>
+                            <field name="type_test"/>
+                        </group>
+                        <group>
+                            <field name="ather_lab"/>
+                            <field name="test"/>
+                            <field name="test_time"/>
+                            <field name="test_price"/>
+
+                        </group>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hp_lab" model="ir.actions.act_window">
+        <field name="name">Hp lab</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hp.lab</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your frist lab
+            </p>
+        </field>
+    </record>
+    <menuitem
+            id="menu_hp_lab"
+            name="Hp lab"
+            action="action_hp_lab"
+            parent="menu_configuration"
+            sequence="20"/>
+
+</odoo>

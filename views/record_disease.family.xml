@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_record_disease_family_tree" model="ir.ui.view">
+        <field name="name">record.disease.family.tree</field>
+        <field name="model">record.disease.family</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="disease"/>
+                <field name="marital_state"/>
+                <field name="relative"/>
+
+            </tree>
+        </field>
+    </record>
+    <record id="record_disease_family_form" model="ir.ui.view">
+        <field name="name">record.disease.family.form</field>
+        <field name="model">record.disease.family</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="disease"/>
+                            <field name="marital_state"/>
+                            <field name="relative"/>
+                        </group>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_record_disease_family" model="ir.actions.act_window">
+        <field name="name">Record Disease Family</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">record.disease.family</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your frist patient
+            </p>
+        </field>
+    </record>
+    <menuitem
+            id="menu_record_disease_family"
+            name="Disease Family"
+            action="action_record_disease_family"
+            parent="menu_configuration"
+            sequence="20"/>
+
+</odoo>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_police_holder_tree" model="ir.ui.view">
+        <field name="name">police.holder.tree</field>
+        <field name="model">police.holder</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="patient_id"/>
+                <field name="company"/>
+                <field name="police_id"/>
+                <field name="active"/>
+                <field name="price"/>
+                <field name="date_of_per"/>
+            </tree>
+        </field>
+    </record>
+    <record id="hospital_police_holder_form" model="ir.ui.view">
+        <field name="name">police.holder.form</field>
+        <field name="model">police.holder</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="patient_id"/>
+                            <field name="company"/>
+                            <field name="police_id"/>
+                            <field name="active"/>
+                            <field name="note"/>
+                        </group>
+                        <group>
+                            <field name="price"/>
+                            <field name="date_of_per"/>
+                        </group>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_police_holder" model="ir.actions.act_window">
+        <field name="name">police Holder</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">police.holder</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your frist patient
+            </p>
+        </field>
+    </record>
+    <menuitem
+            id="menu_police_holder"
+            name="police holder"
+            action="action_police_holder"
+            parent="menu_configuration"
+            sequence="20"/>
+
+</odoo>

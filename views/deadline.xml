@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hp_deadline_tree" model="ir.ui.view">
+        <field name="name">hp.deadline.tree</field>
+        <field name="model">hp.deadline</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="deadline"/>
+                <field name="time"/>
+                <field name="type"/>
+                <field name="operation_id"/>
+                <field name="doctor_pre"/>
+
+
+            </tree>
+        </field>
+    </record>
+    <record id="hp_deadline_form" model="ir.ui.view">
+        <field name="name">hp.deadline.form</field>
+        <field name="model">hp.deadline</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+
+                            <field name="deadline"/>
+                            <field name="time"/>
+                            <field name="type"/>
+                        </group>
+                        <group>
+                            <field name="operation_id"/>
+                            <field name="doctor_pre"/>
+
+                        </group>
+
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hp_deadline" model="ir.actions.act_window">
+        <field name="name">Hp deadline</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hp.deadline</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your frist patient
+            </p>
+        </field>
+    </record>
+    <menuitem
+            id="menu_hp_deadline"
+            name="Hp deadline"
+            action="action_hp_deadline"
+            parent="menu_configuration"
+            sequence="20"/>
+
+</odoo>
